@@ -58,6 +58,7 @@ class GutterWidget extends StatelessWidget {
     if (style.showErrors) {
       _fillIssues(tableRows);
     }
+
     if (style.showFoldingHandles) {
       _fillFoldToggles(tableRows);
     }
@@ -87,10 +88,16 @@ class GutterWidget extends StatelessWidget {
         continue;
       }
 
-      tableRows[lineIndex].children[_lineNumberColumn] = Text(
+      final row = tableRows[lineIndex];
+      final List<Widget> newChildren = List.from(row.children);
+      newChildren[_lineNumberColumn] = Text(
         style.showLineNumbers ? '${i + 1}' : ' ',
         style: style.textStyle,
         textAlign: style.textAlign,
+      );
+
+      tableRows[lineIndex] = TableRow(
+        children: newChildren,
       );
     }
   }
@@ -105,10 +112,17 @@ class GutterWidget extends StatelessWidget {
       if (lineIndex == null || lineIndex >= tableRows.length) {
         continue;
       }
-      tableRows[lineIndex].children[_issueColumn] = GutterErrorWidget(
+
+      final row = tableRows[lineIndex];
+      final List<Widget> newChildren = List.from(row.children);
+      newChildren[_issueColumn] = GutterErrorWidget(
         issue,
         style.errorPopupTextStyle ??
             (throw Exception('Error popup style should never be null')),
+      );
+
+      tableRows[lineIndex] = TableRow(
+        children: newChildren,
       );
     }
   }
@@ -124,12 +138,18 @@ class GutterWidget extends StatelessWidget {
 
       final isFolded = code.foldedBlocks.contains(block);
 
-      tableRows[lineIndex].children[_foldingColumn] = FoldToggle(
+      final row = tableRows[lineIndex];
+      final List<Widget> newChildren = List.from(row.children);
+      newChildren[_foldingColumn] = FoldToggle(
         color: style.textStyle?.color,
         isFolded: isFolded,
         onTap: isFolded
             ? () => codeController.unfoldAt(block.firstLine)
             : () => codeController.foldAt(block.firstLine),
+      );
+
+      tableRows[lineIndex] = TableRow(
+        children: newChildren,
       );
     }
 
