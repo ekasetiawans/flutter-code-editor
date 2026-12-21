@@ -1,8 +1,4 @@
-// ignore_for_file: avoid_redundant_argument_values
-// ignore_for_file: prefer_const_constructors
-// ignore_for_file: prefer_final_locals
-
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_code_editor/flutter_code_editor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highlight/languages/java.dart';
@@ -91,7 +87,7 @@ aaaa
             extentOffset: 14,
           ),
         ),
-        _Example(
+        const _Example(
           'WHEN at the middle of a line SHOULD modify that line',
           initialFullText: '''
   aaaa
@@ -144,7 +140,7 @@ aaaa
             extentOffset: 12,
           ),
         ),
-        _Example(
+        const _Example(
           'WHEN at the end of a line '
           'SHOULD modify that line',
           initialFullText: '''
@@ -212,7 +208,7 @@ aaaa
 
     test('Selection is a range', () {
       final examples = [
-        _Example(
+        const _Example(
           'WHEN the entire document is selectd '
           'SHOULD outdent all lines',
           initialFullText: '''
@@ -236,7 +232,7 @@ AAAA''',
             extentOffset: 18,
           ),
         ),
-        _Example(
+        const _Example(
           'WHEN unindented lines are selected '
           'SHOULD NOT outdent that lines',
           initialFullText: '''
@@ -263,7 +259,7 @@ AAAA
             extentOffset: 19,
           ),
         ),
-        _Example(
+        const _Example(
           'Outdent SHOULD NOT unfold folded comment at line 0 '
           'and folded imports',
           initialFullText: '''

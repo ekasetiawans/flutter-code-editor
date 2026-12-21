@@ -1,7 +1,6 @@
 // TODO(alexeyinkin): Remove when dropping support for Flutter < 3.10, https://github.com/akvelon/flutter-code-editor/issues/245
-// ignore_for_file: unnecessary_non_null_assertion
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../code_field/code_controller.dart';
 import '../line_numbers/gutter_style.dart';
@@ -45,13 +44,11 @@ class GutterWidget extends StatelessWidget {
 
     final tableRows = List.generate(
       code.hiddenLineRanges.visibleLineNumbers.length,
-      // ignore: prefer_const_constructors
-      (i) => TableRow(
-        // ignore: prefer_const_literals_to_create_immutables
+      (i) => const TableRow(
         children: [
-          const SizedBox(),
-          const SizedBox(),
-          const SizedBox(),
+          SizedBox(),
+          SizedBox(),
+          SizedBox(),
         ],
       ),
     );
@@ -90,7 +87,7 @@ class GutterWidget extends StatelessWidget {
         continue;
       }
 
-      tableRows[lineIndex].children![_lineNumberColumn] = Text(
+      tableRows[lineIndex].children[_lineNumberColumn] = Text(
         style.showLineNumbers ? '${i + 1}' : ' ',
         style: style.textStyle,
         textAlign: style.textAlign,
@@ -108,7 +105,7 @@ class GutterWidget extends StatelessWidget {
       if (lineIndex == null || lineIndex >= tableRows.length) {
         continue;
       }
-      tableRows[lineIndex].children![_issueColumn] = GutterErrorWidget(
+      tableRows[lineIndex].children[_issueColumn] = GutterErrorWidget(
         issue,
         style.errorPopupTextStyle ??
             (throw Exception('Error popup style should never be null')),
@@ -127,7 +124,7 @@ class GutterWidget extends StatelessWidget {
 
       final isFolded = code.foldedBlocks.contains(block);
 
-      tableRows[lineIndex].children![_foldingColumn] = FoldToggle(
+      tableRows[lineIndex].children[_foldingColumn] = FoldToggle(
         color: style.textStyle?.color,
         isFolded: isFolded,
         onTap: isFolded
@@ -144,7 +141,7 @@ class GutterWidget extends StatelessWidget {
         continue;
       }
 
-      tableRows[lineIndex].children![_foldingColumn] = FoldToggle(
+      tableRows[lineIndex].children[_foldingColumn] = FoldToggle(
         color: style.textStyle?.color,
         isFolded: true,
         onTap: () => codeController.unfoldAt(block.firstLine),

@@ -1,8 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../code_controller.dart';
-import '../text_editing_value.dart';
+import '../../../flutter_code_editor.dart';
 
 class CopyAction extends Action<CopySelectionTextIntent> {
   final CodeController controller;

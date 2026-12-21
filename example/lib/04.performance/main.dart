@@ -8,10 +8,10 @@
 import 'dart:js_interop' as js;
 import 'dart:js_interop_unsafe' as js_util;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_code_editor/flutter_code_editor.dart';
 import 'package:flutter_highlight/themes/vs2015.dart';
 import 'package:highlight/languages/java.dart';
+import 'package:material_ui/material_ui.dart';
 
 const attempts = 5;
 const maxKLines = 10;
@@ -71,7 +71,7 @@ class CodeEditor extends StatefulWidget {
 }
 
 class _CodeEditorState extends State<CodeEditor> {
-  bool _expands = false;
+  var _expands = false;
 
   String _controllerKey = controllers.keys.first;
   TextEditingController _controller = controllers.values.first;
@@ -88,7 +88,7 @@ class _CodeEditorState extends State<CodeEditor> {
             for (int i = 0; i <= maxKLines; i++)
               ElevatedButton(
                 child: Text('${i}k'),
-                onPressed: () async => _setText(i),
+                onPressed: () => _setText(i),
               ),
             ElevatedButton(
               onPressed: _setTexts,
@@ -141,7 +141,7 @@ class _CodeEditorState extends State<CodeEditor> {
   Future<String> _setTexts() async {
     final durations = <double>[];
 
-    for (int i = 1; i <= maxKLines; i++) {
+    for (var i = 1; i <= maxKLines; i++) {
       durations.add(await _setText(i));
     }
 
@@ -157,7 +157,7 @@ class _CodeEditorState extends State<CodeEditor> {
     for (final controllerKey in controllers.keys) {
       for (final fieldFactoryKey in fieldFactories.keys) {
         for (final expands in [/*true,*/ false]) {
-          final controller = controllers[controllerKey]!;
+          final controller = controllers[controllerKey];
 
           if (['CodeField'].contains(fieldFactoryKey) &&
               controller is! CodeController) {
@@ -166,12 +166,12 @@ class _CodeEditorState extends State<CodeEditor> {
 
           setState(() {
             _controllerKey = controllerKey;
-            _controller = controller;
+            _controller = controller!;
             _fieldFactoryKey = fieldFactoryKey;
             _expands = expands;
           });
 
-          controller.text = '';
+          controller!.text = '';
           await Future.delayed(const Duration(milliseconds: 100));
 
           print(_getName());

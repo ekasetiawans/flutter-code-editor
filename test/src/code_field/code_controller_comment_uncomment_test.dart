@@ -1,10 +1,8 @@
-// ignore_for_file: prefer_const_constructors
-
-import 'package:flutter/material.dart';
 import 'package:flutter_code_editor/flutter_code_editor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highlight/languages/java.dart';
 import 'package:highlight/languages/php.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('Comment Out / Uncomment', () {
@@ -16,7 +14,7 @@ void main() {
           'AND select whole lines', () {
         final examples = [
           //
-          _Example(
+          const _Example(
             'Document has only 1 not-commented line and it is selected',
             initialFullText: 'aa',
             initialSelection: TextSelection.collapsed(offset: 0),
@@ -24,7 +22,7 @@ void main() {
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 5),
           ),
 
-          _Example(
+          const _Example(
             'Document has only 1 commented out line with a space after comment',
             initialFullText: '// aa',
             initialSelection: TextSelection.collapsed(offset: 0),
@@ -32,7 +30,7 @@ void main() {
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 2),
           ),
 
-          _Example(
+          const _Example(
             'Document has only 1 commented out line '
             'without spaces between comment and text',
             initialFullText: '//aa',
@@ -70,7 +68,7 @@ void main() {
       test('Selection is a range that occupies several lines', () {
         final examples = [
           //
-          _Example(
+          const _Example(
             'WHEN all selected lines are uncommented '
             'SHOULD comment out all selected lines',
             initialFullText: '''
@@ -87,7 +85,7 @@ Aa
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 18),
           ),
 
-          _Example(
+          const _Example(
             'WHEN all selected lines are commented out '
             'SHOULD uncomment all selected lines',
             initialFullText: '''
@@ -104,7 +102,7 @@ Aa
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 9),
           ),
 
-          _Example(
+          const _Example(
             'WHEN first selected line is uncommented, '
             'the rest are commented out '
             'SHOULD comment all lines out',
@@ -122,7 +120,7 @@ aA
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 24),
           ),
 
-          _Example(
+          const _Example(
             'WHEN non-first selected line is uncommented, '
             'the rest are commented out '
             'SHOULD comment out all lines',
@@ -140,7 +138,7 @@ AA
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 24),
           ),
 
-          _Example(
+          const _Example(
             'WHEN last selected line is uncommented, '
             'the rest are commented out '
             'SHOULD comment out all lines',
@@ -189,7 +187,7 @@ Aa
       test('Selection is collapsed', () {
         final examples = [
           //
-          _Example(
+          const _Example(
             'WHEN selection is invalid '
             'SHOULD do nothing',
             initialFullText: '''
@@ -202,7 +200,7 @@ a
             expectedSelection: TextSelection.collapsed(offset: -1),
           ),
 
-          _Example(
+          const _Example(
             'WHEN line is not commented out '
             'SHOULD comment it out with the first sequence in the list',
             initialFullText: '''
@@ -215,7 +213,7 @@ a
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 5),
           ),
 
-          _Example(
+          const _Example(
             'WHEN line is commented out with the first type of comment '
             'SHOULD uncomment it',
             initialFullText: '''
@@ -228,7 +226,7 @@ a
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 2),
           ),
 
-          _Example(
+          const _Example(
             'WHEN line is commented out with the second type of comment '
             'SHOULD uncomment it',
             initialFullText: '''
@@ -241,7 +239,7 @@ a
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 2),
           ),
 
-          _Example(
+          const _Example(
             'WHEN line is empty '
             'SHOULD only change selection',
             initialFullText: '''
@@ -283,7 +281,7 @@ a
       test('Selection is a range', () {
         final examples = [
           //
-          _Example(
+          const _Example(
             'WHEN every selected line '
             'has different type of single line comments '
             'SHOULD uncomment all of them',
@@ -303,7 +301,7 @@ Aa
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 12),
           ),
 
-          _Example(
+          const _Example(
             'WHEN every selected line '
             'has different type of single line comments '
             'and one line inbetween is empty '
@@ -324,7 +322,7 @@ Aa
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 10),
           ),
 
-          _Example(
+          const _Example(
             'WHEN every selected line '
             'has different type of single line comments '
             'but one of them is not commented '
@@ -345,7 +343,7 @@ AA
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 24),
           ),
 
-          _Example(
+          const _Example(
             'WHEN every selected line '
             'has different type of single line comments '
             'and they have different indentation '
@@ -367,7 +365,7 @@ AA
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 22),
           ),
 
-          _Example(
+          const _Example(
             'WHEN every selected line '
             'has different type of single line comments '
             'and they have different indentation '
@@ -388,7 +386,7 @@ AA
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 22),
           ),
 
-          _Example(
+          const _Example(
             'WHEN every selected line '
             'has different type of single line comments '
             'and they have different indentation '
@@ -409,7 +407,7 @@ Aa
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 16),
           ),
 
-          _Example(
+          const _Example(
             'WHEN non-commented lines have different indentation '
             'SHOULD comment out all lines and do not affect empty line',
             initialFullText: '''
@@ -428,7 +426,7 @@ Aa
             expectedSelection: TextSelection(baseOffset: 0, extentOffset: 31),
           ),
 
-          _Example(
+          const _Example(
             'WHEN there are deselected lines '
             'SHOULD only comment selected lines.',
             initialFullText: '''

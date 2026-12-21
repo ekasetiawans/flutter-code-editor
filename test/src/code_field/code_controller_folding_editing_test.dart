@@ -25,7 +25,6 @@ void main() {
             final controller = await pumpController(wt, TwoMethodsSnippet.full);
             controller.foldAt(1);
             await wt.selectFromHome(0, offset: 7);
-
             controller.value = controller.value.replacedSelection('public');
 
             expect(
